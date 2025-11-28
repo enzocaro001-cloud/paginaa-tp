@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="estiloparapagina.css">
+<html lan="es">
+    <head>
+        <title>Mi Pagina</title>
+        <meta name="description" content="Pagina laboral de mi">
+        <meta name="keywords" content="html,css">
+    </head>
+    <body>
+        <header>
+            <center><h1>PAGINA LABORAL</h1></center>
+        </header>
+        <nav class="menuh">
+            <a href="index.html">Principal</a> <!--Etiqueta para determinar links en una barra de navegacion, los cuales conectaran con otra pagina diferente (tambien se puede usar para atajos en la pagina)-->
+            <a href="Juegos.html">Juegos</a>
+            <a href="Informacion.html">Experiencia</a>
+        </nav>
+        <br>
+        <main id="main-juegos">
+<script>
+    // Lista de juegos
+    const juegosItch = [
+        {
+            titulo: "Arkanoid", //titulo del juego
+            descripcion: "Juego inspirado en el mítico arkanoid, juego donde deberás rebotar una pelota para obtener puntos, evitando que la pelota caiga. Si quieres probar el juego, en la parte de abajo tendrás un video mostrando dicho juego y debajo el link a este, dale click y juega.",
+            videoEmbed: "https://www.youtube.com/embed/n8xW6Ha8ri4", //video ingresado  
+            videoPagina: "https://youtu.be/n8xW6Ha8ri4", //boton que te direcciona al video en youtube por si falla el video en la pagina             
+            link: "https://scratch.mit.edu/projects/1209029303" //link directo al sitio donde esta el juego
+        },
+        {
+            titulo: "Magic Adventure",
+            descripcion: "Juego hecho en RPG Maker, de formato 2D RPG de aventura, deberás viajar por diferentes escenarios para derrotar al hechicero oscuro. Si quieres probar el juego, en la parte de abajo tendrás un video mostrando dicho juego y debajo el link a este, iras a Itch.io donde deberas de darle a descargar, ahi te daran un archivo.zip que deberas descomprimirlo y te daran los archivos mas el ejecutable.",
+            videoEmbed: "https://www.youtube.com/embed/N9Pj4n1wV-c?si=zUl1dhgJ_HEjuymk",
+            videoPagina: "https://www.youtube.com/watch?v=N9Pj4n1wV-c",
+            link: "https://xx-kai-xx12.itch.io/ma"
+        },
+        {
+            titulo: "Recollection", 
+            descripcion: "Juego hecho en Unity en formato 3D, deberás recolectar 5 esferas para obtener la victoria en un parkour intrépido e intenso. Si quieres probar el juego, en la parte de abajo tendrás un video mostrando dicho juego y debajo el link a este, iras a Itch.io donde deberas de darle a descargar, ahi te daran un archivo.zip que deberas descomprimirlo y te daran los archivos mas el ejecutable.",
+            videoEmbed: "https://www.youtube.com/embed/1bV2LEaSVp4?si=EialS0MCBaWFqHyv", 
+            videoPagina: "https://www.youtube.com/watch?v=1bV2LEaSVp4", 
+            link: "https://xx-kai-xx12.itch.io/recollection"
+        }
+    ];
+
+    //main donde irá todo
+    const main = document.getElementById("main-juegos");
+
+    //título general de la sección
+    const tituloSeccion = document.createElement("h2");
+    tituloSeccion.textContent = "Mis juegos";
+    main.appendChild(tituloSeccion);
+
+    //Parametros para: título, párrafo, video, botón YouTube y link
+    juegosItch.forEach(juego => {
+        //Título del juego
+        const h3 = document.createElement("h3");
+        h3.textContent = juego.titulo;
+        main.appendChild(h3);
+
+        //Descripción
+        const p = document.createElement("p");
+        p.textContent = juego.descripcion;
+        main.appendChild(p);
+
+       //Ingresar video
+        const iframe = document.createElement("iframe");
+        iframe.width = "560";
+        iframe.height = "315";
+        iframe.src = juego.videoEmbed;//URL de YouTube en formato embed
+        iframe.title = juego.titulo;
+        iframe.allowFullscreen = true;
+        iframe.frameBorder = "0";
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+        iframe.style.display = "block";
+        iframe.style.margin = "10px auto";
+        main.appendChild(iframe);
+
+        //Botón para ver en youtube el video por si el video en la pagina falla.
+        const botonYouTube = document.createElement("a");
+        botonYouTube.href = juego.videoPagina;   
+        botonYouTube.target = "_blank";
+        botonYouTube.textContent = "¿No funciona el video? Click aqui!";
+        botonYouTube.style.display = "inline-block";
+        botonYouTube.style.padding = "10px 20px";
+        botonYouTube.style.margin = "10px 0 10px 0";
+        botonYouTube.style.backgroundColor = "#cc0000";
+        botonYouTube.style.color = "#ffffff";
+        botonYouTube.style.textDecoration = "none";
+        botonYouTube.style.borderRadius = "8px";
+        botonYouTube.style.fontWeight = "bold";
+        main.appendChild(botonYouTube);
+
+        //Link al juego
+        const a = document.createElement("a");
+        a.href = juego.link;
+        a.textContent = "Consigue el juego aquí";
+        a.target = "_blank";
+        a.style.display = "block";
+        a.style.margin = "10px 0 30px 0";
+        main.appendChild(a);
+    });
+</script>
+        </main>
+    </body>
+</html>
